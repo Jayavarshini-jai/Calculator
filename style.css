@@ -1,0 +1,88 @@
+/* styles.css */
+
+/* --- General Body/Container Styling --- */
+body {
+    display: flex; /* Center the calculator on the page */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+}
+
+.calculator {
+    width: 300px; /* Fixed width for a classic calculator look */
+    background-color: #222; /* Dark background for the device */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    padding: 15px;
+}
+
+/* --- Display Screen Styling --- */
+.display {
+    background-color: #333;
+    color: white;
+    font-size: 3em;
+    text-align: right;
+    padding: 20px 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    /* Optional: Ensure text doesn't overflow */
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+/* --- Buttons Layout using CSS Grid --- */
+.buttons {
+    display: grid;
+    /* Create 4 equal columns */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 10px; /* Space between buttons */
+}
+
+/* --- Individual Button Styling --- */
+.btn {
+    padding: 20px;
+    border: none;
+    border-radius: 50%; /* Make buttons circular */
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    height: 60px; /* Ensure buttons are square/circular */
+    width: 100%;
+    box-sizing: border-box; /* Include padding/border in width/height */
+}
+
+.btn:active {
+    opacity: 0.8; /* Simple feedback when 'clicked' */
+}
+
+/* --- Specific Button Color Schemes --- */
+
+/* Grey number and function buttons */
+.number, .function {
+    background-color: #505050;
+    color: white;
+}
+.number:hover, .function:hover {
+    background-color: #6c6c6c;
+}
+
+/* Orange operator buttons */
+.operator {
+    background-color: #ff9500;
+    color: white;
+}
+.operator:hover {
+    background-color: #ffb74d;
+}
+
+/* Special styling for the '0' button to span two columns */
+.zero {
+    /* Make the '0' button span two columns */
+    grid-column: span 2; 
+    border-radius: 40px; /* Make it rectangular with rounded corners */
+    text-align: left;
+    padding-left: 30px;
+}
